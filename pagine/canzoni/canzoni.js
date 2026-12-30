@@ -333,6 +333,11 @@ async function lavora() {
   if (alLavoro || !inFila().length) return;
   alLavoro = true;
   resta();
+  // Tra una notizia e l'altra la barra va avanti da sola.
+  const lancetta = setInterval(() => {
+    for (const [id, l] of lavori) if (l.stato === 'prepara') aggiornaRiga(id);
+    disegnaLavoro();
+  }, 1000);
   for (let prossima = inFila()[0]; prossima && !ceduto; prossima = inFila()[0]) {
     const [id, l] = prossima;
     l.stato = 'prepara';
@@ -340,7 +345,7 @@ async function lavora() {
     const partenza = Date.now();
     try {
       const [esito, immagine] = await preparaLa(id, l);
-      tempi.push(Date.now() - partenza);
+      tempi.push(Date.now() - partenza - (l.scarico ?? 0)); // gli attrezzi si scaricano una volta sola
       // Mentre questa viaggia si comincia la prossima, ma senza accumularne troppe in memoria.
       while (inConsegna > 1) await pausa(300);
       l.stato = 'manda';
@@ -353,9 +358,12 @@ async function lavora() {
       });
     } catch (errore) {
       sbaglia(id, l, errore);
+      // Se manca un pezzo del gioco non riuscirebbe nessuna.
+      if (errore.manca) for (const [, x] of inFila()) Object.assign(x, { stato: 'errore', errore: errore.message });
     }
     disegna();
   }
+  clearInterval(lancetta);
   alLavoro = false;
   licenzia();
   disegna();
@@ -371,12 +379,17 @@ function sbaglia(id, l, errore) {
 
 async function preparaLa(id, l) {
   const nodo = (dati) => {
-    Object.assign(l, dati);
+    const adesso = Date.now();
+    if (l.fase === 'attrezzi') l.scarico = (l.scarico ?? 0) + adesso - l.da;
+    if (dati.fase === 'separo' && l.fase === 'separo' && dati.quota > l.quota) ritmo.separo = (adesso - l.da) / (dati.quota - l.quota);
+    // Da quando si conta la velocità di internet: le interruzioni non fanno testo.
+    if (dati.fase !== 'attrezzi' || l.fase !== 'attrezzi' || dati.guaio || dati.quota < l.quota) l.daCapo = { quando: adesso, quota: dati.quota };
+    Object.assign(l, dati, { da: adesso });
     aggiornaRiga(id);
     disegnaLavoro();
   };
   for (let prova = 1, daRifare = 1; ; prova++) {
-    nodo({ fase: 'leggo', quota: 0, giro: 0 });
+    nodo({ fase: 'leggo', quota: 0, giro: 0, guaio: '' });
     const byte = await (l.file ? l.file.arrayBuffer().catch(() => {
       throw new Error('il file non c\'è più: è stato spostato o cancellato. Sceglilo di nuovo');
     }) : conCalma(() => scaricaIntera(di(id))));
@@ -386,7 +399,7 @@ async function preparaLa(id, l) {
       return [await prepara(canali, { inizio: l.inizio, conIntera: !!l.file }, nodo), immagine];
     } catch (errore) {
       // La rete torna: si insiste per qualche minuto. Il resto si riprova una volta sola.
-      if (ceduto || (errore.passa ? prova > 14 : !daRifare--)) throw errore;
+      if (ceduto || errore.manca || (errore.passa ? prova > 14 : !daRifare--)) throw errore;
       await pausa(errore.passa ? Math.min(15_000, 2000 * prova) : 1500);
     }
   }
@@ -503,20 +516,36 @@ document.addEventListener('visibilitychange', () => occupato() && resta());
 
 // --- A che punto siamo ---------------------------------------------------------------------
 
+// Che cosa scrivere, da dove a dove va la barra, quanti passi e quanti millisecondi dura di solito.
 const FASI = {
-  leggo: ['Leggo il file', 0, 0.03],
-  ascolto: ['Cerco i 30 secondi più importanti', 0.03, 0.1],
-  separo: ['Separo gli strumenti', 0.1, 0.78],
-  scelgo: ['Riconosco gli strumenti e scelgo le cinque tracce', 0.8, 0.8],
-  assaggio: ['Controllo se in un altro punto si canta di più', 0.82, 0.88],
-  salvo: ['Preparo i file', 0.9, 1],
+  leggo: ['Leggo il file', 0, 0.02, 1, 2000],
+  ascolto: ['Cerco i 30 secondi più importanti', 0.02, 0.05, 1, 3000],
+  attrezzi: ['Scarico il programma che separa gli strumenti', 0, 1],
+  accendo: ['Accendo il programma che separa gli strumenti', 0.05, 0.08, 1, 6000],
+  separo: ['Separo gli strumenti', 0.08, 0.78, 5, 60_000],
+  scelgo: ['Riconosco gli strumenti e scelgo le cinque tracce', 0.78, 0.92, 1, 10_000],
+  assaggio: ['Controllo se in un altro punto si canta di più', 0.92, 0.94, 3, 45_000],
+  salvo: ['Preparo i file', 0.94, 1, 8, 8000],
 };
+const ritmo = {}; // quanto durano davvero su questo computer
+
+// Tra una notizia del laboratorio e l'altra può passare mezzo minuto. Intanto si va avanti a stima,
+// senza mai arrivare al passo dopo.
+function stima({ fase, quota = 0, da }) {
+  const [, , , passi, dura] = FASI[fase];
+  if (!passi || !da) return quota;
+  const x = (Date.now() - da) / ((ritmo[fase] ?? dura) / passi);
+  return Math.min(1, quota + (x < 1 ? 0.85 * x : 0.97 - 0.12 / x) / passi);
+}
+
 function cosaFa(l) {
   if (l.stato === 'fila') return ['In fila', 0];
   if (l.stato === 'manda') return [`La metto nel gioco (${Math.round((l.quota ?? 0) * 100)}%)`, l.quota ?? 0];
-  const [testo, da, a] = FASI[l.fase] ?? FASI.leggo;
-  const nome = l.fase === 'separo' && l.giro ? 'Ho trovato un punto migliore: separo gli strumenti lì' : testo;
-  return [l.fase === 'separo' ? `${nome} (${Math.round(l.quota * 100)}%)` : nome, da + (a - da) * (l.quota ?? 0)];
+  const fase = FASI[l.fase] ? l.fase : 'leggo';
+  const [testo, da, a] = FASI[fase];
+  const quota = stima({ ...l, fase });
+  const nome = fase === 'separo' && l.giro ? 'Ho trovato un punto migliore: separo gli strumenti lì' : testo;
+  return [['separo', 'attrezzi'].includes(fase) ? `${nome} (${Math.floor(quota * 100)}%)` : nome, da + (a - da) * quota];
 }
 
 function quantoManca(ms) {
@@ -539,11 +568,20 @@ function disegnaLavoro() {
   $('#lavoro progress').hidden = !l;
   if (l) $('#lavoro progress').value = cosaFa(l)[1];
   const media = tempi.length ? tempi.slice(-8).reduce((a, b) => a + b, 0) / Math.min(8, tempi.length) : 0;
-  $('#manca').textContent = [
+  $('#manca').textContent = l?.fase === 'attrezzi' && l.stato === 'prepara' ? quantoScarico(l) : [
     `Pronte ${pronte} di ${canzoni.length}.`,
     inFila ? `${quante(inFila, 'In fila ce n\'è un\'altra', 'In fila ce ne sono altre #')}${media ? `: ho finito tra ${quantoManca(media * (inFila + 0.5))}` : ''}.` : '',
     inFila > 3 && !media ? 'Finita la prima ti dico quanto ci vuole.' : '',
   ].filter(Boolean).join(' ');
+}
+
+// Gli attrezzi, con internet lento, sono la parte più lunga della prima canzone.
+function quantoScarico({ quota, daCapo, guaio }) {
+  if (guaio) return guaio;
+  const fatto = quota - daCapo.quota;
+  const passati = Date.now() - daCapo.quando;
+  const resta = fatto > 0.02 && passati > 4000 ? (passati / fatto) * (1 - quota) : 0;
+  return `Sono circa 60 MB, solo la prima volta.${resta ? ` Con questo internet ${resta < 90_000 ? 'manca' : 'mancano'} ${quantoManca(resta)}.` : ''}`;
 }
 
 const FILTRI = [
