@@ -303,29 +303,29 @@ label:has(+ .invisibile:focus-visible) {
   line-height: 1.35;
 }
 .quante {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 2px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 12px;
   background: var(--t2);
   color: var(--fondo);
-  padding: 14px 14px 14px 18px;
+  padding: 14px 16px 16px;
 }
 #etichetta-quante {
   font-weight: 700;
   font-size: 20px;
-  align-self: end;
 }
 #massimo {
-  grid-area: 2 / 1;
   font-size: 16px;
-  align-self: start;
 }
+/* Agli estremi si salta al minimo e al massimo, in mezzo si va di uno in uno. */
 .contatore {
-  grid-row: 1 / span 2;
-  grid-column: 2;
+  flex: 1 0 100%;
+  margin-top: 10px;
   display: grid;
-  grid-template-columns: 52px 56px 52px;
+  grid-template-columns: 54px 46px minmax(0, 1fr) 46px 54px;
+  gap: 6px;
   align-items: center;
   text-align: center;
 }
@@ -336,6 +336,10 @@ label:has(+ .invisibile:focus-visible) {
   font-size: 30px;
   font-weight: 700;
   line-height: 1;
+}
+#al-minimo,
+#al-massimo {
+  font-size: 19px;
 }
 .contatore button:active {
   background: var(--vetro);
@@ -414,17 +418,24 @@ label:has(+ .invisibile:focus-visible) {
 }
 
 @media (max-width: 350px) {
+  .quante {
+    padding: 12px 12px 14px;
+  }
   .contatore {
-    grid-template-columns: 44px 48px 44px;
+    grid-template-columns: 48px 38px minmax(0, 1fr) 38px 48px;
+    gap: 4px;
+  }
+  .contatore output {
+    font-size: 30px;
+  }
+  #al-minimo,
+  #al-massimo {
+    font-size: 17px;
   }
 }
 @media (max-width: 319px) {
-  .quante {
-    padding: 12px;
-    gap: 2px 8px;
-  }
-  .contatore {
-    grid-template-columns: 38px 40px 38px;
+  .contatore output {
+    font-size: 22px;
   }
 }
 
