@@ -5,10 +5,10 @@ const FREQUENZA = 44_100;
 const MINIMA = 15; // secondi
 const MASSIMA = 15 * 60;
 const TURNO = 8; // dopo tante canzoni l'operaio si cambia: così la memoria del computer si libera
-const SILENZIO = 8 * 60_000; // se tace così a lungo si è piantato
+const SILENZIO = 5 * 60; // secondi: se tace così a lungo si è piantato
 
 // Un po' di processore resta libero, se no il computer si ferma del tutto.
-const fili = Math.max(1, Math.min(8, Math.round((navigator.hardwareConcurrency || 4) * 0.6)));
+let fili = Math.max(1, Math.min(8, Math.round((navigator.hardwareConcurrency || 4) * 0.6)));
 
 export const adatto = () => window.crossOriginIsolated && !!window.OfflineAudioContext && (matchMedia('(any-pointer: fine)').matches || !matchMedia('(pointer: coarse)').matches);
 
@@ -35,6 +35,7 @@ export async function leggiAudio(byte) {
 let operaio = null;
 let vivo = false; // ha già detto qualcosa
 let fatte = 0;
+const attrezzi = new Map(); // quelli già scaricati: l'operaio che viene dopo li trova pronti
 
 export function licenzia() {
   operaio?.terminate();
@@ -43,32 +44,40 @@ export function licenzia() {
   fatte = 0;
 }
 
-// come: { inizio, conIntera }, vedi laboratorio/prepara.mjs. avanza({ fase, quota, giro }): a che punto è.
+// come: { inizio, conIntera }, vedi laboratorio/prepara.mjs. avanza({ fase, quota, giro, guaio }): a che punto è.
 export function prepara(canali, come, avanza) {
   if (fatte >= TURNO) licenzia();
   operaio ??= new Worker('/laboratorio.js', { type: 'module' });
   return new Promise((si, no) => {
-    let conto;
-    const guasto = (errore) => {
-      clearTimeout(conto);
+    // Il silenzio si conta solo mentre il computer è sveglio.
+    let muto = 0;
+    let prima = Date.now();
+    const guardia = setInterval(() => {
+      const adesso = Date.now();
+      muto += Math.min(65, (adesso - prima) / 1000);
+      prima = adesso;
+      if (muto > SILENZIO) guasto(new Error('il computer si è bloccato mentre la preparava'), true);
+    }, 5000);
+    // conUno: la prossima volta si lavora con un filo solo, più piano ma senza altri intoppi.
+    const guasto = (errore, conUno = false) => {
+      clearInterval(guardia);
       licenzia();
+      if (conUno && fili > 1) {
+        fili = 1;
+        errore.passa = true;
+      }
       no(errore);
-    };
-    const aspetta = () => {
-      clearTimeout(conto);
-      conto = setTimeout(() => guasto(new Error('il computer si è bloccato mentre la preparava')), SILENZIO);
     };
     operaio.onmessage = ({ data }) => {
       vivo = true;
+      muto = 0;
+      if (data.attrezzo) return void attrezzi.set(...data.attrezzo);
       if (data.errore) {
         console.error(data.errore, data.tecnico);
-        return guasto(Object.assign(new Error(data.errore), { passa: data.passa }));
+        return guasto(Object.assign(new Error(data.errore), { passa: data.passa, manca: data.manca }), data.motore);
       }
-      if (!data.esito) {
-        aspetta();
-        return avanza(data);
-      }
-      clearTimeout(conto);
+      if (!data.esito) return avanza(data);
+      clearInterval(guardia);
       fatte++;
       si(data.esito);
     };
@@ -78,7 +87,6 @@ export function prepara(canali, come, avanza) {
       // Muto dall'inizio: il suo programma non è nemmeno arrivato.
       guasto(vivo ? new Error('il computer non ce l\'ha fatta: chiudi gli altri programmi e riprova') : Object.assign(new Error('internet si è interrotto'), { passa: true }));
     };
-    aspetta();
-    operaio.postMessage({ canali, ...come, fili }, canali.map((c) => c.buffer));
+    operaio.postMessage({ canali, ...come, fili, attrezzi }, canali.map((c) => c.buffer));
   });
 }
