@@ -216,8 +216,8 @@ function lobby() {
   }
   $('#quanti-siamo').textContent = s.giocatori === 1 ? 'Per ora ci sei solo tu: aspetta gli altri o gioca in solitaria.' : `Siete in ${s.giocatori}. Quando ci siete tutti, si parte.`;
   $('#quante').textContent = s.quante;
-  $('#meno').disabled = s.quante <= s.minimo;
-  $('#piu').disabled = s.quante >= s.disponibili;
+  $('#meno').disabled = $('#al-minimo').disabled = s.quante <= s.minimo;
+  $('#piu').disabled = $('#al-massimo').disabled = s.quante >= s.disponibili;
   $('#massimo').textContent = s.disponibili < s.minimo ? '' : s.disponibili === s.minimo ? `Ce ne sono ${s.minimo} in tutto` : `Da ${s.minimo} a ${s.disponibili}`;
   mostraIndizi(s.conIndizi);
   $('#impedimento').textContent = s.impedimento ?? '';
@@ -230,6 +230,8 @@ const imposta = (cosa) => {
 };
 $('#meno').addEventListener('click', () => imposta({ quante: stato.quante - 1 }));
 $('#piu').addEventListener('click', () => imposta({ quante: stato.quante + 1 }));
+$('#al-minimo').addEventListener('click', () => imposta({ quante: stato.minimo }));
+$('#al-massimo').addEventListener('click', () => imposta({ quante: stato.disponibili }));
 // Quello che si è scelto è scritto per esteso: un interruttore da solo si può leggere al contrario.
 function mostraIndizi(si) {
   $('#con-indizi').checked = si;
