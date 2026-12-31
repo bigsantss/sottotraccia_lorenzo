@@ -290,7 +290,7 @@ function inGioco() {
   if (momento !== nuovoMomento) {
     const altraCanzone = momento.split('/')[0] !== String(t.numero);
     momento = nuovoMomento;
-    mandata = daSola = '';
+    mandata = '';
     if (altraCanzone) $('#titolo').value = '';
     $('#traccia').style.setProperty('--c', colore(t.traccia));
     [...$('#tacche').children].forEach((n, i) => n.classList.toggle('fatta', i <= t.traccia));
@@ -335,15 +335,11 @@ $('#traccia').after(miccia);
 $('#orologio').append(sveglia(), crea('b'));
 const cronometro = new Cronometro({ ora: () => gioco.ora(), miccia, batti });
 let mandata = ''; // il momento a cui si è già risposto, anche se il gioco non l'ha ancora detto
-let daSola = ''; // e quello in cui la risposta è partita da sola
-let allUltimo;
 
 function seguiTempo(t) {
   miccia.hidden = $('#orologio').hidden = !stato.tempo;
   $('#orologio').classList.toggle('fermo', t.inPausa);
   cronometro.segui(t, stato.tempo);
-  clearTimeout(allUltimo);
-  if (cronometro.fine) allUltimo = setTimeout(mandaDaSola, cronometro.restano - 250);
 }
 
 function batti(n) {
@@ -356,7 +352,9 @@ function batti(n) {
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) $('b', o).animate?.([{ transform: 'scale(1.7)' }, { transform: 'none' }], { duration: 350, easing: 'ease-out' });
   }
   if (n || mandata === momento) return;
+  // Conta solo quello che si è mandato con «Rispondi»: un titolo lasciato a metà non è una risposta.
   // Il gioco lo conferma tra un istante: intanto si dice.
+  $('#titolo').blur(); // via la tastiera, che coprirebbe il messaggio
   stato.turno.stato = 'scaduta';
   inGioco();
 }
@@ -371,14 +369,6 @@ function stringiNome(nome) {
   nome.style.fontSize = `${Math.floor((100 * spazio) / nome.offsetWidth)}%`;
 }
 
-// Chi stava ancora scrivendo: quello che c'è parte da solo.
-function mandaDaSola() {
-  const testo = $('#titolo').value.trim();
-  if (!testo || $('#risposta').hidden || mandata === momento) return;
-  daSola = momento;
-  rispondi(testo);
-}
-
 function disegnaEsito(t) {
   const e = $('#esito');
   const ultima = t.traccia === t.tracce - 1;
@@ -387,11 +377,14 @@ function disegnaEsito(t) {
     : ultima ? 'Era l\'ultima traccia: aspettiamo gli altri.'
     : 'Riprovi con la prossima traccia: aspettiamo gli altri.';
   const oltre = ultima ? 'Guarda la TV.' : 'Arriva la prossima traccia.';
-  const scaduto = t.stato === 'scaduta' || (t.stato === 'sbagliata' && daSola === momento);
-  const contenuto = scaduto ? () => [sveglia(), crea('h2', {}, 'Tempo scaduto, ', crea('span', {}, `${stato.io.nome}!`)), crea('p', {}, t.scritto
-    ? `Ho mandato quello che avevi scritto, ma «${t.scritto}» non è il titolo giusto. ${oltre}`
-    : `Il tempo a disposizione è finito: vale come risposta sbagliata. ${oltre}`)] : {
+  const scaduto = t.stato === 'scaduta';
+  const contenuto = {
     aperta: null,
+    scaduta: () => [
+      sveglia(),
+      crea('h2', {}, 'Tempo scaduto, ', crea('span', {}, `${stato.io.nome}!`)),
+      crea('p', {}, `Il tempo a disposizione è finito: vale come risposta sbagliata. ${oltre}`),
+    ],
     sbagliata: () => [segno('sbagliato'), crea('h2', {}, `«${t.scritto}» non è il titolo giusto`), crea('p', {}, poi)],
     passata: () => [crea('h2', {}, 'Hai passato'), crea('p', {}, poi)],
     saltata: () => [crea('h2', {}, 'Traccia saltata'), crea('p', {}, 'L\'host passa alla prossima.')],
@@ -474,14 +467,11 @@ $('#risposta').addEventListener('submit', (e) => {
   }
   if (!testo) return $('#titolo').focus();
   suonino('mandata');
-  rispondi(testo);
+  mandata = momento;
+  if (!gioco.manda('risponde', { testo, traccia: stato.turno.traccia })) errore('Collegamento perso: la mando appena torna.');
   $('#titolo').value = '';
   $('#titolo').blur();
 });
-function rispondi(testo) {
-  mandata = momento;
-  if (!gioco.manda('risponde', { testo, traccia: stato.turno.traccia })) errore('Collegamento perso: la mando appena torna.');
-}
 $('#passa').addEventListener('click', () => {
   mandata = momento;
   suonino('passo');
