@@ -383,7 +383,7 @@ function disegnaEsito(t) {
     scaduta: () => [
       sveglia(),
       crea('h2', {}, 'Tempo scaduto, ', crea('span', {}, `${stato.io.nome}!`)),
-      crea('p', {}, `Il tempo a disposizione è finito: vale come risposta sbagliata. ${oltre}`),
+      crea('p', {}, `Il tempo a disposizione è finito! ${oltre}`),
     ],
     sbagliata: () => [segno('sbagliato'), crea('h2', {}, `«${t.scritto}» non è il titolo giusto`), crea('p', {}, poi)],
     passata: () => [crea('h2', {}, 'Hai passato'), crea('p', {}, poi)],
