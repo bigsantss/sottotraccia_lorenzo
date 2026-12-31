@@ -20,6 +20,10 @@
   /* Quattro strati colorati sotto un pulsante color panna: insieme sono le cinque tracce. */
   --strati: 0 calc(0.36 * var(--u)) 0 var(--t1), 0 calc(0.72 * var(--u)) 0 var(--t2), 0 calc(1.08 * var(--u)) 0 var(--t3), 0 calc(1.44 * var(--u)) 0 var(--t4);
 }
+/* A schermo intero i browser vecchi delle TV mettono il bianco dietro a tutto: qui il colore è il nostro. */
+html {
+  background: var(--bottiglia);
+}
 body {
   overflow: hidden;
   font-size: calc(1.7 * var(--u));
