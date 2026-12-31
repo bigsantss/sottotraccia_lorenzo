@@ -1,0 +1,180 @@
+/* Quando si gioca a tempo: vedi tempo.js. Anche qui solo quello che capisce già Chrome 63. */
+
+/* --- In lobby ----------------------------------------------------------------------------- */
+
+/* Appoggiata accanto al codice, davanti alle barre che ballano. */
+#a-tempo {
+  --lato: calc(14.4 * var(--u));
+  position: absolute;
+  left: calc(100% + 0.1 * var(--u));
+  bottom: calc(-0.6 * var(--u));
+  transform: rotate(6deg);
+  animation: si-appoggia 0.7s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+@keyframes si-appoggia {
+  from { transform: translateY(-40vh) rotate(-50deg) scale(0.6); }
+  45% { transform: rotate(14deg) scale(1.12, 0.9); }
+  70% { transform: translateY(calc(-1.4 * var(--u))) rotate(2deg); }
+}
+#a-tempo b {
+  font: 900 calc(4.3 * var(--u)) / 0.8 var(--titolo);
+  font-stretch: 92%;
+}
+#a-tempo span {
+  font-size: calc(1.2 * var(--u));
+  font-weight: 800;
+  line-height: 1.1;
+}
+#a-tempo small {
+  display: block;
+  margin-bottom: 0.15em;
+  font-size: 0.84em;
+}
+
+/* --- In partita --------------------------------------------------------------------------- */
+
+#testata > #orologio {
+  --lato: calc(3.5 * var(--u));
+  position: absolute;
+  top: 0;
+  left: calc(50% - 5 * var(--u));
+  width: calc(10 * var(--u));
+  height: calc(var(--alto) - 0.7 * var(--u));
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#orologio b {
+  min-width: calc(5 * var(--u));
+  margin-left: calc(0.7 * var(--u));
+  font: 900 calc(4 * var(--u)) / 1 var(--titolo);
+  padding-top: 0.12em;
+  font-stretch: 90%;
+}
+#orologio.stringe b {
+  color: var(--t1);
+}
+#orologio.stringe:not(.fermo) svg {
+  animation: driin 0.25s ease-in-out infinite alternate;
+}
+.in-pausa #orologio {
+  animation: lampeggia 1.6s linear infinite;
+}
+#testata > #miccia {
+  --filo: calc(0.75 * var(--u));
+  position: absolute;
+  right: 0;
+  bottom: calc(0.12 * var(--u));
+  left: 0;
+  margin: 0;
+}
+.leggera #miccia b {
+  display: none;
+}
+
+/* Sopra alle fasce: i numeri degli ultimi secondi, e la scritta quando il tempo è finito. */
+#conto {
+  --alta: calc(100vh - var(--alto) - var(--basso));
+  position: absolute;
+  z-index: 2; /* come la testina, che così resta sotto */
+  top: var(--alto);
+  right: 0;
+  bottom: var(--basso);
+  left: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+#palco:not([data-fase='gioco']) #conto .cifra {
+  visibility: hidden;
+}
+.striscia {
+  position: absolute;
+  top: calc(var(--i) * (20% + 0.07 * var(--u)));
+  height: calc(20% - 0.28 * var(--u));
+  overflow: hidden;
+  background: var(--c);
+  color: var(--fondo);
+  box-shadow: 0 0 0 calc(0.2 * var(--u)) var(--bottiglia);
+}
+.striscia .scritta {
+  position: absolute;
+  top: calc(var(--i) * -1 * (var(--alta) / 5 + 0.07 * var(--u)));
+  right: 0;
+  left: 0;
+  height: var(--alta);
+  text-align: center;
+  white-space: nowrap;
+}
+.striscia.cifra {
+  left: calc(50% - 18.5 * var(--u));
+  width: calc(37 * var(--u));
+  transform: translateX(-72vw);
+}
+.cifra b {
+  position: relative;
+  top: 0.035em;
+  display: inline-block;
+  font: 900 calc(var(--alta) * 1.22) / 1 var(--titolo);
+  line-height: var(--alta);
+}
+.striscia.riga {
+  right: 0;
+  left: 0;
+}
+.riga p {
+  position: absolute;
+  left: calc(50% - 44 * var(--u));
+  font: 900 calc(25 * var(--u)) / 1 var(--titolo);
+  line-height: calc(var(--alta) / 2);
+  text-transform: uppercase;
+}
+.riga p:first-child {
+  top: 4.4%;
+}
+.riga p:last-child {
+  top: 52.4%;
+}
+.riga {
+  transform: translateX(101%);
+}
+.riga:nth-child(odd) {
+  transform: translateX(-101%);
+}
+.scaduto .riga {
+  transform: none;
+  transition: transform 0.36s var(--scatto) calc(var(--i) * 0.035s);
+}
+.via .riga {
+  transform: translateX(-101%);
+  transition: transform 0.6s cubic-bezier(0.7, 0, 0.3, 1) calc(var(--i) * 0.055s);
+}
+.via .riga:nth-child(odd) {
+  transform: translateX(101%);
+}
+/* Qui sta sopra all'arancione e al giallo: per staccare cambia colori. */
+#conto .campane {
+  fill: var(--t5);
+}
+#conto .cassa {
+  fill: var(--t4);
+}
+#conto .martello path:last-child {
+  fill: var(--t3);
+}
+#conto .sveglia {
+  position: absolute;
+  left: calc(50% + 24 * var(--u));
+  transform: scale(0);
+}
+#conto.scaduto .sveglia {
+  transform: none;
+  transition: transform 0.4s 0.16s cubic-bezier(0.3, 0.7, 0.3, 1.5);
+}
+.scaduto .sveglia svg {
+  animation: driin 0.09s 0.3s ease-in-out 14 alternate;
+}
+#conto.via .sveglia {
+  transform: translateY(-70vh) rotate(60deg);
+  transition: transform 0.45s cubic-bezier(0.6, -0.3, 0.9, 0.6);
+}

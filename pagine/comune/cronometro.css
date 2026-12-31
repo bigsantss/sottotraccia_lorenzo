@@ -1,0 +1,69 @@
+/* La sveglia e la miccia: vedi cronometro.js. Le misure le danno le pagine: --lato e --filo. */
+
+.sveglia {
+  position: relative;
+  width: var(--lato);
+  height: calc(var(--lato) * 1.06);
+}
+.sveglia svg {
+  width: 100%;
+  height: 100%;
+}
+.sveglia .quadrante {
+  position: absolute;
+  top: 28.3%;
+  right: 20.5%;
+  bottom: 15.1%;
+  left: 20.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--fondo);
+  text-align: center;
+}
+
+@keyframes driin {
+  from { transform: rotate(-9deg); }
+  to { transform: rotate(9deg); }
+}
+
+#miccia {
+  position: relative;
+  height: var(--filo);
+}
+#miccia > * {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+#miccia > i {
+  background: linear-gradient(var(--t1) 20%, var(--t2) 20%, var(--t2) 40%, var(--t3) 40%, var(--t3) 60%, var(--t4) 60%, var(--t4) 80%, var(--t5) 80%);
+}
+/* Le scintille ai due capi. Il loro contenitore è largo quanto la miccia: così la seguono al passo. */
+#miccia b i {
+  position: absolute;
+  top: 50%;
+  width: calc(3.2 * var(--filo));
+  height: calc(3.2 * var(--filo));
+  margin: calc(-1.6 * var(--filo));
+  background: radial-gradient(circle, var(--panna) 24%, var(--t2) 25%, var(--t2) 44%, var(--t1) 45%);
+  clip-path: polygon(50% 0, 60% 26%, 85% 15%, 74% 40%, 100% 50%, 74% 60%, 85% 85%, 60% 74%, 50% 100%, 40% 74%, 15% 85%, 26% 60%, 0 50%, 26% 40%, 15% 15%, 40% 26%);
+  animation: sfavilla 0.42s linear infinite;
+}
+#miccia:not(.accesa) b {
+  visibility: hidden;
+}
+#miccia b:nth-child(2) i {
+  left: 0;
+}
+#miccia b:nth-child(3) i {
+  right: 0;
+}
+@keyframes sfavilla {
+  30% { transform: rotate(38deg) scale(1.35); }
+  60% { transform: rotate(61deg) scale(0.8); }
+  to { transform: rotate(90deg); }
+}
