@@ -1,110 +1,111 @@
-// Quattro indizi per canzone, ognuno di una parola o di un numero, dal meno al più intuitivo: il primo
-// compare con la seconda traccia. Il numero davanti è quello della canzone nell'elenco. Chi non ne ha
-// si gioca senza.
+// Quattro indizi per canzone, ognuno di una parola sola, dal meno al più intuitivo: il primo compare
+// con la seconda traccia. Parlano sempre della canzone: che cosa racconta, il video, chi la canta, il
+// titolo. Il numero davanti è quello della canzone nell'elenco; accanto al titolo c'è il perché degli
+// indizi meno ovvi. Chi non ne ha si gioca senza.
 
 export const INDIZI = {
-  1: ['Circo', 'Cilindro', 'Axl', 'Bambina'], // Sweet Child o' Mine
-  2: ['1995', 'Manchester', 'Gallagher', 'Muro'], // Wonderwall
-  3: ['1982', 'Guantoni', 'Rocky', 'Tigre'], // Eye of the Tiger
-  4: ['1975', 'Opera', 'Malek', 'Galileo'], // Bohemian Rhapsody
-  5: ['Landis', '1983', 'Licantropo', 'Halloween'], // Thriller
-  6: ['1991', 'Deodorante', 'Kurt', 'Adolescenti'], // Smells Like Teen Spirit
-  7: ['Paternità', 'Guanto', 'Tennis', 'Moonwalk'], // Billie Jean
-  8: ['1971', 'Occhialini', 'Yoko', 'Pace'], // Imagine
-  9: ['1968', 'Julian', 'Paul', 'Nanana'], // Hey Jude
-  10: ['Palme', 'Deserto', 'Aquile', 'Albergo'], // Hotel California
-  11: ['1971', 'Dirigibile', 'Paradiso', 'Scala'], // Stairway to Heaven
-  12: ['2019', 'Toronto', 'Weekend', 'Abbaglianti'], // Blinding Lights
-  13: ['2017', 'Sumo', 'Rosso', 'Forma'], // Shape of You
-  14: ['2010', 'Tottenham', 'Bicchieri', 'Profondo'], // Rolling in the Deep
-  15: ['2009', 'Germanotta', 'Mostro', 'Romanticismo'], // Bad Romance
-  16: ['1992', 'Dolly', 'Costner', 'Sempre'], // I Will Always Love You
-  17: ['1984', 'Minneapolis', 'Principe', 'Viola'], // Purple Rain
-  18: ['1965', 'Uova', 'Quartetto', 'Passato'], // Yesterday
-  19: ['Sonno', 'Linguaccia', 'Mick', 'Insoddisfatto'], // (I Can't Get No) Satisfaction
-  20: ['1984', 'Venezia', 'Sposa', 'Vergine'], // Like a Virgin
-  21: ['Oscar', 'Detroit', '8', 'Spaghetti'], // Lose Yourself
-  22: ['2014', 'Bigodini', 'Marte', 'Bruno'], // Uptown Funk
-  23: ['Bieber', 'Portorico', 'Reggaeton', 'Lentamente'], // Despacito
-  24: ['21', 'Pianoforte', 'Ex', 'Qualcuno'], // Someone Like You
-  25: ['1983', 'Stalker', 'Sting', 'Respiro'], // Every Breath You Take
-  26: ['1972', 'Meraviglia', 'Gatto', 'Scaramanzia'], // Superstition
-  27: ['1992', 'Oxford', 'Thom', 'Strambo'], // Creep
-  28: ['Strisce', '2006', 'Popopo', 'Esercito'], // Seven Nation Army
-  29: ['2003', 'Fiati', 'Marito', 'Innamorata'], // Crazy in Love
-  30: ['2004', 'Violini', 'Hostess', 'Veleno'], // Toxic
-  31: ['1998', 'Trecce', 'Liceo', 'Ancora'], // ...Baby One More Time
-  32: ['2007', 'Barbados', 'Pioggia', 'Ella'], // Umbrella
-  33: ['1977', 'Brian', 'Piedi', 'Battimani'], // We Will Rock You
-  34: ['1981', 'Glee', 'Viaggio', 'Crederci'], // Don't Stop Believin'
-  35: ['1986', 'Jersey', 'Tommy', 'Preghiera'], // Livin' on a Prayer
-  36: ['1980', 'Lutto', 'Angus', 'Nero'], // Back in Black
-  37: ['1985', 'Norvegia', 'Matita', 'Fumetto'], // Take On Me
-  38: ['1983', 'Wrestling', 'Ragazze', 'Divertimento'], // Girls Just Want to Have Fun
-  39: ['1982', 'Weezer', 'Kilimangiaro', 'Continente'], // Africa
-  40: ['2001', 'Ibrido', 'Chester', 'Fine'], // In the End
-  41: ['2005', 'Gwyneth', 'Organo', 'Aggiustare'], // Fix You
-  42: ['2008', 'Frida', 'Trono', 'Evviva'], // Viva la Vida
-  43: ['2018', 'Stella', 'Bradley', 'Superficiale'], // Shallow
-  44: ['Finneas', 'Verde', 'Duh', 'Cattivo'], // Bad Guy
-  45: ['1989', 'Ballerine', 'Haters', 'Scrollare'], // Shake It Off
-  46: ['Castello', 'Penna', 'Starbucks', 'Vuoto'], // Blank Space
-  47: ['2020', 'Ascensore', 'Galassia', 'Fluttuare'], // Levitating
-  48: ['2023', 'Divorzio', 'Montana', 'Fioraio'], // Flowers
-  49: ['1984', 'Davide', 'Shrek', 'Messa'], // Hallelujah
-  50: ['1975', 'Kingston', 'Rasta', 'Donna'], // No Woman, No Cry
-  51: ['1997', 'Flautino', 'Iceberg', 'Titanic'], // My Heart Will Go On
-  52: ['1987', 'Newark', 'Ricci', 'Ballare'], // I Wanna Dance with Somebody (Who Loves Me)
-  53: ['1976', '17', 'Svezia', 'Regina'], // Dancing Queen
-  54: ['Rianimazione', 'Falsetto', 'Travolta', 'Vivo'], // Stayin' Alive
-  55: ['2000', 'Harlock', 'Caschi', 'Bis'], // One More Time
-  56: ['Eddie', 'Coltelli', 'Gang', 'Sparisci'], // Beat It
-  57: ['1977', 'Freddie', 'Coppa', 'Campioni'], // We Are the Champions
-  58: ['1980', 'Deacon', 'Morso', 'Polvere'], // Another One Bites the Dust
-  59: ['1966', 'Sitar', 'Mercoledì', 'Vernice'], // Paint It, Black
-  60: ['1970', 'Saggezza', 'Maria', 'Lascia'], // Let It Be
-  61: ['Syd', 'Fiamme', 'Cartolina', 'Qui'], // Wish You Were Here
-  62: ['1979', 'Dottore', 'Mattoni', 'Anestesia'], // Comfortably Numb
-  63: ['Jeans', 'Veterano', 'Boss', 'America'], // Born in the U.S.A.
-  64: ['1987', 'Albero', 'Bono', 'Senza'], // With or Without You
-  65: ['1991', 'Stipe', 'Mandolino', 'Fede'], // Losing My Religion
-  66: ['1994', 'Dolores', 'Mirtilli', 'Cervelli'], // Zombie
-  67: ['Tribunale', 'Marciapiede', 'Archi', 'Agrodolce'], // Bittersweet Symphony
-  68: ['Vegas', 'Gelosia', 'Assassini', 'Signore'], // Mr. Brightside
-  69: ['1999', 'Videogioco', 'Peperoncini', 'Hollywood'], // Californication
-  70: ['1992', 'Telefono', 'Metallo', 'Niente'], // Nothing Else Matters
-  71: ['1993', '25', 'Bionde', 'WhatsApp'], // What's Up?
-  72: ['1978', 'Gloria', 'Disco', 'Sopravvivere'], // I Will Survive
-  73: ['Miami', 'Wham', 'Sax', 'Sussurro'], // Careless Whisper
-  74: ['Rosa', 'Marilyn', 'Soldi', 'Materialista'], // Material Girl
-  75: ['1996', '5', 'Spezie', 'Zigazig'], // Wannabe
-  76: ['Stevie', 'Treccine', 'Pfeiffer', 'Malavita'], // Gangsta's Paradise
-  77: ['2009', 'Alicia', 'Mela', 'Grattacielo'], // Empire State of Mind
-  78: ['2003', 'Centesimi', 'Compleanno', 'Discoteca'], // In Da Club
-  79: ['2008', 'Piscina', 'Carte', 'Bluff'], // Poker Face
-  80: ['2009', 'Destino', 'Santi', 'Aureola'], // Halo
-  81: ['2012', 'Sia', 'Cielo', 'Carati'], // Diamonds
-  82: ['2013', 'Elefante', 'Giungla', 'Ruggito'], // Roar
-  83: ['24', 'Cappello', 'Minion', 'Felicità'], // Happy
-  84: ['Nile', 'Fenice', 'Robot', 'Fortuna'], // Get Lucky
-  85: ['2022', 'Paillettes', 'Direzione', 'Cambiamento'], // As It Was
-  86: ['1988', '45', 'Gangster', 'Annie'], // Smooth Criminal
-  87: ['1979', 'Jazz', 'Razzo', 'Inarrestabile'], // Don't Stop Me Now
-  88: ['1967', 'Satchmo', 'Tromba', 'Mondo'], // What a Wonderful World
-  89: ['Mantello', 'Padrino', 'Urlo', 'Bene'], // I Got You (I Feel Good)
-  90: ['Parigi', 'Jim', 'Porte', 'Accendino'], // Light My Fire
-  91: ['Aberdeen', 'Neonato', 'Cobain', 'Vieni'], // Come As You Are
-  92: ['1990', 'Australia', 'Scolaretto', 'Tuono'], // Thunderstruck
-  93: ['2000', 'Tunnel', 'Sinatra', 'Vita'], // It's My Life
-  94: ['Pagine', 'Spiaggia', 'Stelle', 'Limone'], // Yellow
-  95: ['2002', 'Grammy', 'Ticchettio', 'Lancette'], // Clocks
-  96: ['2003', 'Praga', 'Meteora', 'Insensibile'], // Numb
-  97: ['Solitudine', 'Frusciante', 'Kiedis', 'Ponte'], // Under the Bridge
-  98: ['Bufali', 'Berlino', 'Dublino', '1'], // One
-  99: ['1997', 'Boyband', 'Ali', 'Custode'], // Angels
-  100: ['2006', 'Eyeliner', 'Nonono', 'Clinica'], // Rehab
-  101: ['1998', 'Geri', 'Fatine', 'Eternità'], // Viva Forever
-  102: ['Download', 'Macchie', 'CeeLo', 'Manicomio'], // Crazy
-  103: ['2003', 'Atlanta', '3000', 'Polaroid'], // Hey Ya!
-  104: ['Malibu', 'Estate', 'Zucchero', 'Anguria'], // Watermelon Sugar
+  1: ['Sorriso', 'Cilindro', 'Pistole', 'Bambina'], // Sweet Child o' Mine: il sorriso di lei, il cilindro di Slash, «Guns»
+  2: ['Fratelli', 'Manchester', 'Gallagher', 'Muro'], // Wonderwall: i due fratelli degli Oasis, «wall»
+  3: ['Sfida', 'Guantoni', 'Rocky', 'Tigre'], // Eye of the Tiger: è la canzone di Rocky III
+  4: ['Mamma', 'Opera', 'Mercury', 'Galileo'], // Bohemian Rhapsody: si confessa alla mamma, poi c'è la parte lirica
+  5: ['Cimitero', 'Licantropo', 'Halloween', 'Brividi'], // Thriller: tutto dal video, «thrill» è il brivido
+  6: ['Cheerleader', 'Grunge', 'Kurt', 'Odore'], // Smells Like Teen Spirit: le cheerleader del video, «smells»
+  7: ['Amante', 'Paternità', 'Guanto', 'Moonwalk'], // Billie Jean: lei dice che il figlio è suo; qui fece il primo moonwalk
+  8: ['Utopia', 'Occhialini', 'Sognatore', 'Pace'], // Imagine: gli occhialini di Lennon
+  9: ['Conforto', 'Liverpool', 'McCartney', 'Nanana'], // Hey Jude: scritta per consolare un bambino, e il coro finale
+  10: ['Deserto', 'Palme', 'Aquile', 'Albergo'], // Hotel California: la strada nel deserto, le palme in copertina, «Eagles»
+  11: ['Oro', 'Dirigibile', 'Paradiso', 'Scala'], // Stairway to Heaven: lei crede che tutto ciò che luccica sia oro; «Zeppelin»
+  12: ['Insonnia', 'Vegas', 'Weekend', 'Abbaglianti'], // Blinding Lights: non riesce a dormire, il video è a Las Vegas
+  13: ['Bar', 'Calamita', 'Corpo', 'Forma'], // Shape of You: si conoscono al bar e si attirano come calamite
+  14: ['Cicatrici', 'Fuoco', 'Adele', 'Profondo'], // Rolling in the Deep: il fuoco nel cuore e le cicatrici dell'amore
+  15: ['Vendetta', 'Eccentrica', 'Germanotta', 'Romanticismo'], // Bad Romance: vuole amore e vendetta; è il cognome di Lady Gaga
+  16: ['Addio', 'Costner', 'Bodyguard', 'Sempre'], // I Will Always Love You: è un addio, dal film con Kevin Costner
+  17: ['Motocicletta', 'Principe', 'Pioggia', 'Viola'], // Purple Rain: Prince in moto sulla copertina
+  18: ['Ombra', 'Nostalgia', 'Scarafaggi', 'Passato'], // Yesterday: un'ombra sopra di lui; il soprannome dei Beatles
+  19: ['Pubblicità', 'Linguaccia', 'Jagger', 'Insoddisfatto'], // Satisfaction: ce l'ha con la pubblicità; la lingua è il simbolo degli Stones
+  20: ['Venezia', 'Sposa', 'Ciccone', 'Vergine'], // Like a Virgin: il video a Venezia vestita da sposa; il cognome di Madonna
+  21: ['Occasione', 'Detroit', 'Rapper', 'Perdersi'], // Lose Yourself: un'occasione sola da non sprecare
+  22: ['Limousine', 'Quartiere', 'Marte', 'Bruno'], // Uptown Funk: «uptown» sono i quartieri alti, «Mars» è Marte
+  23: ['Tormentone', 'Portorico', 'Reggaeton', 'Lentamente'], // Despacito
+  24: ['Matrimonio', 'Rimpianto', 'Ex', 'Qualcuno'], // Someone Like You: scopre che lui si è sposato
+  25: ['Stalker', 'Polizia', 'Sting', 'Respiro'], // Every Breath You Take: ti guarda sempre; «Police»
+  26: ['Specchio', 'Tredici', 'Stevie', 'Scaramanzia'], // Superstition: lo specchio rotto e il numero tredici
+  27: ['Speciale', 'Inadeguato', 'Radio', 'Strambo'], // Creep: lei è speciale, lui si sente fuori posto; «Radiohead»
+  28: ['Strisce', 'Mondiali', 'Popopo', 'Esercito'], // Seven Nation Army: «White Stripes», il coro dei Mondiali 2006
+  29: ['Tacchi', 'Marito', 'Follia', 'Innamorata'], // Crazy in Love: i tacchi del video; Jay-Z poi l'ha sposata
+  30: ['Dipendenza', 'Hostess', 'Britney', 'Veleno'], // Toxic: la hostess del video
+  31: ['Solitudine', 'Trecce', 'Scolaretta', 'Ancora'], // ...Baby One More Time: trecce e divisa del video
+  32: ['Riparo', 'Rihanna', 'Pioggia', 'Ella'], // Umbrella: «ella ella ella»
+  33: ['Fango', 'Stadio', 'Piedi', 'Battimani'], // We Will Rock You: il fango in faccia; piedi, piedi, mani
+  34: ['Mezzanotte', 'Treno', 'Viaggio', 'Crederci'], // Don't Stop Believin': il treno di mezzanotte; «Journey» è viaggio
+  35: ['Sciopero', 'Gina', 'Tommy', 'Preghiera'], // Livin' on a Prayer: Tommy è in sciopero, Gina lavora per due
+  36: ['Lutto', 'Corrente', 'Ritorno', 'Nero'], // Back in Black: in ricordo del loro cantante; AC/DC è la corrente elettrica
+  37: ['Acuto', 'Norvegia', 'Matita', 'Fumetto'], // Take On Me: l'acuto del ritornello, il video disegnato a matita
+  38: ['Genitori', 'Cyndi', 'Ragazze', 'Divertimento'], // Girls Just Want to Have Fun: i genitori la sgridano
+  39: ['Tamburi', 'Pioggia', 'Kilimangiaro', 'Continente'], // Africa: i tamburi nella notte e la pioggia benedetta
+  40: ['Tempo', 'Inutile', 'Chester', 'Fine'], // In the End: alla fine non è servito a niente
+  41: ['Lacrime', 'Luci', 'Martin', 'Aggiustare'], // Fix You: le luci che riportano a casa; Chris Martin
+  42: ['Gerusalemme', 'Campane', 'Trono', 'Evviva'], // Viva la Vida: un re caduto sente le campane di Gerusalemme
+  43: ['Oscar', 'Duetto', 'Stella', 'Superficiale'], // Shallow: Oscar per la canzone, dal film «A Star Is Born»
+  44: ['Sussurri', 'Duh', 'Eilish', 'Cattivo'], // Bad Guy: la canta sussurrando, e dice «duh»
+  45: ['Critiche', 'Ballerine', 'Taylor', 'Scuotere'], // Shake It Off: se ne infischia delle critiche
+  46: ['Castello', 'Lista', 'Penna', 'Vuoto'], // Blank Space: la lista degli ex e il clic della penna
+  47: ['Luna', 'Galassia', 'Dua', 'Fluttuare'], // Levitating
+  48: ['Divorzio', 'Indipendenza', 'Miley', 'Fioraio'], // Flowers: dopo il divorzio i fiori se li compra da sola
+  49: ['Accordo', 'Davide', 'Shrek', 'Messa'], // Hallelujah: l'accordo segreto di re Davide; si sente in Shrek
+  50: ['Giamaica', 'Rasta', 'Pianto', 'Donna'], // No Woman, No Cry
+  51: ['Oceano', 'Céline', 'Titanic', 'Cuore'], // My Heart Will Go On
+  52: ['Calore', 'Pista', 'Whitney', 'Ballare'], // I Wanna Dance with Somebody: vuole sentire il calore di qualcuno, in pista
+  53: ['Venerdì', 'Diciassette', 'Svezia', 'Regina'], // Dancing Queen: venerdì sera, e lei ha diciassette anni
+  54: ['Falsetto', 'Febbre', 'Travolta', 'Vivo'], // Stayin' Alive: è nella Febbre del sabato sera
+  55: ['Festeggiare', 'Francesi', 'Caschi', 'Bis'], // One More Time: ancora una volta, a festeggiare
+  56: ['Coltelli', 'Gang', 'Jackson', 'Sparisci'], // Beat It: la rissa tra bande del video
+  57: ['Perdenti', 'Freddie', 'Coppa', 'Vittoria'], // We Are the Champions: non c'è tempo per i perdenti
+  58: ['Proiettili', 'Queen', 'Morso', 'Polvere'], // Another One Bites the Dust: gli spari del testo
+  59: ['Porta', 'Sitar', 'Pietre', 'Vernice'], // Paint It, Black: vede una porta rossa e la vuole nera; «Stones»
+  60: ['Saggezza', 'Baronetti', 'Maria', 'Lascia'], // Let It Be: le parole sagge di Maria
+  61: ['Amico', 'Mancanza', 'Cartolina', 'Qui'], // Wish You Were Here: per l'amico Syd; è la frase da cartolina
+  62: ['Puntura', 'Dottore', 'Mattoni', 'Anestesia'], // Comfortably Numb: la visita del dottore; «The Wall»
+  63: ['Jeans', 'Vietnam', 'Boss', 'America'], // Born in the U.S.A.: i jeans in copertina, un reduce del Vietnam
+  64: ['Tormento', 'Irlanda', 'Bono', 'Senza'], // With or Without You
+  65: ['Angolo', 'Mandolino', 'Confessione', 'Fede'], // Losing My Religion: lui è quello nell'angolo
+  66: ['Bombe', 'Irlanda', 'Dolores', 'Cervelli'], // Zombie: contro le bombe del conflitto in Irlanda del Nord
+  67: ['Soldi', 'Marciapiede', 'Orchestra', 'Agrodolce'], // Bittersweet Symphony: schiavi dei soldi; la camminata del video
+  68: ['Tradimento', 'Gelosia', 'Assassini', 'Signore'], // Mr. Brightside: «Killers», «Mr.»
+  69: ['Celebrità', 'Videogioco', 'Peperoncini', 'Hollywood'], // Californication: il video è un videogioco
+  70: ['Fiducia', 'Lontananza', 'Metallo', 'Niente'], // Nothing Else Matters: vicini anche se lontani; «Metallica»
+  71: ['Venticinque', 'Urlo', 'Bionde', 'WhatsApp'], // What's Up?: ha venticinque anni e urla; WhatsApp è un gioco di parole su «what's up»
+  72: ['Abbandono', 'Serratura', 'Gloria', 'Sopravvivere'], // I Will Survive: doveva cambiare la serratura
+  73: ['Colpa', 'Wham', 'Sassofono', 'Sussurro'], // Careless Whisper: chi ha la coscienza sporca non balla più
+  74: ['Marilyn', 'Ciccone', 'Soldi', 'Materialista'], // Material Girl: nel video fa Marilyn Monroe; il cognome di Madonna
+  75: ['Amiche', 'Cinque', 'Spezie', 'Zigazig'], // Wannabe: prima vengono le amiche; «Spice»
+  76: ['Strada', 'Rap', 'Malavita', 'Paradiso'], // Gangsta's Paradise
+  77: ['Sogni', 'Alicia', 'Mela', 'Grattacielo'], // Empire State of Mind: New York, la Grande Mela dove nascono i sogni
+  78: ['Champagne', 'Centesimi', 'Compleanno', 'Discoteca'], // In Da Club: «50 Cent»
+  79: ['Azzardo', 'Gaga', 'Carte', 'Bluff'], // Poker Face
+  80: ['Muri', 'Beyoncé', 'Santi', 'Aureola'], // Halo: i muri che aveva alzato e che crollano
+  81: ['Cielo', 'Barbados', 'Brillare', 'Carati'], // Diamonds: diamanti nel cielo; Rihanna viene da lì
+  82: ['Coraggio', 'Giungla', 'Katy', 'Ruggito'], // Roar: il video è nella giungla
+  83: ['Cappello', 'Applausi', 'Minion', 'Felicità'], // Happy: il cappellone di Pharrell; è in Cattivissimo me 2
+  84: ['Fenice', 'Notte', 'Robot', 'Fortuna'], // Get Lucky: comincia con la fenice, svegli tutta la notte
+  85: ['Gravità', 'Cambiamento', 'Harry', 'Prima'], // As It Was: niente è più com'era prima
+  86: ['Finestra', 'Gangster', 'Annie', 'Criminale'], // Smooth Criminal: entra dalla finestra; Annie, stai bene?
+  87: ['Euforia', 'Razzo', 'Freddie', 'Inarrestabile'], // Don't Stop Me Now: è un razzo diretto su Marte
+  88: ['Arcobaleno', 'Alberi', 'Tromba', 'Mondo'], // What a Wonderful World: quello che vede; la tromba di Armstrong
+  89: ['Soul', 'James', 'Urlo', 'Bene'], // I Got You (I Feel Good): l'urlo con cui comincia
+  90: ['Notte', 'Morrison', 'Porte', 'Accendino'], // Light My Fire: incendiare la notte; «Doors»
+  91: ['Nemico', 'Memoria', 'Cobain', 'Vieni'], // Come As You Are: da amico o da nemico; canta proprio «memoria»
+  92: ['Australia', 'Scolaretto', 'Fulmine', 'Tuono'], // Thunderstruck: Angus suona vestito da scolaretto
+  93: ['Autostrada', 'Sinatra', 'Jovi', 'Vita'], // It's My Life: il cuore è un'autostrada, e cita Sinatra
+  94: ['Pelle', 'Spiaggia', 'Stelle', 'Limone'], // Yellow: guarda le stelle; il video è sulla spiaggia
+  95: ['Maree', 'Martin', 'Ticchettio', 'Lancette'], // Clocks: nuota contro la marea; Chris Martin
+  96: ['Aspettative', 'Pressione', 'Chester', 'Insensibile'], // Numb: stufo di essere come lo vogliono gli altri
+  97: ['Solitudine', 'Città', 'Peperoncini', 'Ponte'], // Under the Bridge: la sua unica amica è la città
+  98: ['Fratellanza', 'Dublino', 'Bono', 'Unico'], // One: sorelle e fratelli, una vita sola
+  99: ['Protezione', 'Robbie', 'Ali', 'Custode'], // Angels
+  100: ['Papà', 'Amy', 'Nonono', 'Clinica'], // Rehab: anche il papà dice che sta bene
+  101: ['Ricordi', 'Fatine', 'Spezie', 'Eternità'], // Viva Forever: le fatine del video; «Spice»
+  102: ['Controllo', 'Mente', 'Psichiatra', 'Manicomio'], // Crazy: ha perso la testa, ma credi davvero di avere tu il controllo?
+  103: ['Coppia', 'Ghiaccio', 'Polaroid', 'Ehi'], // Hey Ya!: una coppia in crisi; freddo come il ghiaccio
+  104: ['Fragole', 'Estate', 'Harry', 'Anguria'], // Watermelon Sugar: sa di fragole in una sera d'estate
 };
