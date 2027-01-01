@@ -334,6 +334,16 @@ canvas {
   pointer-events: none;
 }
 
+/* I due pulsanti della risposta, sul telefono: la riga si riempie da destra, così «Passo» sta a
+   sinistra e «Rispondi» a destra, e ognuno tiene la sua larghezza, che è in telefono.css. La regola
+   è qui perché questo file è lo stesso nelle due versioni del gioco. */
+#risposta .affiancati {
+  direction: rtl;
+}
+#risposta .affiancati > * {
+  direction: ltr;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
